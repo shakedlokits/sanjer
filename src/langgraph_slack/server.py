@@ -40,6 +40,7 @@ class SlackMessageData(TypedDict):
     channel_type: str
 
 
+# lifecycle management
 async def worker():
     LOGGER.info("Background worker started.")
     while True:
@@ -56,7 +57,7 @@ async def worker():
         finally:
             TASK_QUEUE.task_done()
 
-
+# processing lifecycle tasks (both langgraph and slack)
 async def _process_task(task: dict):
     event = task["event"]
     event_type = task["type"]
@@ -94,7 +95,7 @@ async def _process_task(task: dict):
             metadata={
                 "event": "slack",
                 "slack_event_type": "message",
-                "bot_user_id": config.BOT_USER_ID,
+                "bot_user_id": config.SLACK_BOT_USER_ID,
                 "slack_user_id": event["user"],
                 "channel_id": channel_id,
                 "channel": channel_id,
@@ -136,12 +137,12 @@ async def _process_task(task: dict):
     else:
         raise ValueError(f"Unknown event type: {event_type}")
 
-
+# process slack message
 async def handle_message(event: SlackMessageData, say: Callable, ack: Callable):
     LOGGER.info("Enqueuing handle_message task...")
     nouser = not event.get("user")
     ismention = await _is_mention(event)
-    userisbot = event.get("bot_id") == config.BOT_USER_ID
+    userisbot = event.get("bot_id") == config.SLACK_BOT_USER_ID
     isdm = _is_dm(event)
     if nouser or userisbot or not (ismention or isdm):
         LOGGER.info(f"Ignoring message not directed at the bot: {event}")
@@ -150,7 +151,7 @@ async def handle_message(event: SlackMessageData, say: Callable, ack: Callable):
     TASK_QUEUE.put_nowait({"type": "slack_message", "event": event})
     await ack()
 
-
+# handle ack event
 async def just_ack(ack: Callable[..., Awaitable], event):
     LOGGER.info(f"Acknowledging {event.get('type')} event")
     await ack()
@@ -158,14 +159,14 @@ async def just_ack(ack: Callable[..., Awaitable], event):
 
 APP_HANDLER = AsyncSlackRequestHandler(AsyncApp(logger=LOGGER))
 MENTION_REGEX = re.compile(r"<@([A-Z0-9]+)>")
-USER_ID_PATTERN = re.compile(rf"<@{config.BOT_USER_ID}>")
+USER_ID_PATTERN = re.compile(rf"<@{config.SLACK_BOT_USER_ID}>")
 APP_HANDLER.app.event("message")(ack=just_ack, lazy=[handle_message])
 APP_HANDLER.app.event("app_mention")(
     ack=just_ack,
     lazy=[],
 )
 
-
+# lifecycle
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     LOGGER.info("App is starting up. Creating background worker...")
@@ -178,19 +179,19 @@ async def lifespan(app: FastAPI):
 
 APP = FastAPI(lifespan=lifespan)
 
-
+# handle slack events with handler
 @APP.post("/events/slack")
 async def slack_endpoint(req: Request):
     return await APP_HANDLER.handle(req)
 
-
+# utility to get text
 def _get_text(content: str | list[dict]):
     if isinstance(content, str):
         return content
     else:
         return "".join([block["text"] for block in content if block["type"] == "text"])
 
-
+# utility to clean markdown
 def _clean_markdown(text: str) -> str:
     text = re.sub(r"^```[^\n]*\n", "```\n", text, flags=re.MULTILINE)
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"<\2|\1>", text)
@@ -200,7 +201,8 @@ def _clean_markdown(text: str) -> str:
     text = re.sub(r"^\s*[-*]\s", "• ", text, flags=re.MULTILINE)
     return text
 
-
+# handle callback from langgraph against queue
+# TODO: Maybe find a better way to handle persistence of conversations
 @APP.post("/callbacks/{thread_id}")
 async def webhook_callback(req: Request):
     body = await req.json()
@@ -210,26 +212,26 @@ async def webhook_callback(req: Request):
     TASK_QUEUE.put_nowait({"type": "callback", "event": body})
     return {"status": "success"}
 
-
+# check if a message is a mention (not needed for assistant)
 async def _is_mention(event: SlackMessageData):
     global USER_ID_PATTERN
-    if not config.BOT_USER_ID or config.BOT_USER_ID == "fake-user-id":
-        config.BOT_USER_ID = (await APP_HANDLER.app.client.auth_test())["user_id"]
-        USER_ID_PATTERN = re.compile(rf"<@{config.BOT_USER_ID}>")
+    if not config.SLACK_BOT_USER_ID or config.SLACK_BOT_USER_ID == "fake-user-id":
+        config.SLACK_BOT_USER_ID = (await APP_HANDLER.app.client.auth_test())["user_id"]
+        USER_ID_PATTERN = re.compile(rf"<@{config.SLACK_BOT_USER_ID}>")
     matches = re.search(USER_ID_PATTERN, event["text"])
     return bool(matches)
 
-
+# get the thread id for a message
 def _get_thread_id(thread_ts: str, channel: str) -> str:
     return str(uuid.uuid5(uuid.NAMESPACE_DNS, f"SLACK:{thread_ts}-{channel}"))
 
-
+#  check if a message is a DM (not needed for assistant)
 def _is_dm(event: SlackMessageData):
     if channel_type := event.get("channel_type"):
         return channel_type == "im"
     return False
 
-
+# getting thread history from thread, might not be needed for assistant
 async def _fetch_thread_history(
     channel_id: str, thread_ts: str
 ) -> list[SlackMessageData]:
@@ -269,7 +271,7 @@ async def _fetch_thread_history(
 
     return all_messages
 
-
+# get usernames for all user IDs in a thread (not needed for assistant)
 async def _fetch_user_names(user_ids: set[str]) -> dict[str, str]:
     """Fetch and cache Slack display names for user IDs."""
     uncached_ids = [uid for uid in user_ids if uid not in USER_NAME_CACHE]
@@ -288,7 +290,7 @@ async def _fetch_user_names(user_ids: set[str]) -> dict[str, str]:
             USER_NAME_CACHE[uid] = display_name
     return {uid: USER_NAME_CACHE[uid] for uid in user_ids if uid in USER_NAME_CACHE}
 
-
+# formatting Markdown to a Slack message (interesting)
 async def _build_contextual_message(event: SlackMessageData) -> str:
     """Build a message with thread context, using display names for all users."""
     thread_ts = event.get("thread_ts") or event["ts"]
@@ -297,7 +299,7 @@ async def _build_contextual_message(event: SlackMessageData) -> str:
     history = await _fetch_thread_history(channel_id, thread_ts)
     included = []
     for msg in reversed(history):
-        if msg.get("bot_id") == config.BOT_USER_ID:
+        if msg.get("bot_id") == config.SLACK_BOT_USER_ID:
             break
         included.append(msg)
 
