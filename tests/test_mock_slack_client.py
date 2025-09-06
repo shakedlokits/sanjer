@@ -2,7 +2,7 @@
 
 import asyncio
 
-from .mocks.mock_slack_client import MockSlackClient
+from langgraph_slack.mock_slack_client import MockSlackClient
 
 
 def test_chat_postMessage_and_history_roundtrip():

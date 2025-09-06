@@ -8,7 +8,7 @@ from langgraph_slack.assistant_server import (
     respond_in_assistant_thread,
     start_assistant_thread,
 )
-from .mocks.mock_slack_client import MockSlackClient
+from langgraph_slack.mock_slack_client import MockSlackClient
 
 
 def test_respond_in_assistant_thread_returns_test_message():

@@ -13,3 +13,7 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(message)s",
     datefmt="%Y-%m-%d %H:%M:%S",
 )
+
+from .mock_slack_client import MockSlackClient
+
+__all__ = ["MockSlackClient"]
