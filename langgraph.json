@@ -1,10 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/langchain-ai/langgraph/refs/heads/main/libs/cli/schemas/schema.json",
   "dependencies": ["."],
+  "env": ".env",
   "graphs": {
-    "chat": "./src/graphs/agent.py:my_agent"
+    "chat": "./src/graphs/agent.py:agent"
   },
   "http": {
-    "app": "./src/langgraph_slack/server.py:APP"
+    "app": "./src/server/main.py:app"
   }
 }
