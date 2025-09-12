@@ -25,16 +25,14 @@ async def call_agent(**kwargs: Unpack[AgentCallParameters]) -> LangGraphResponse
         multitask_strategy="interrupt",
         if_not_exists="create",
         on_disconnect="cancel",
+        context={
+            "user_id": kwargs["user_id"]
+        },
         metadata={
             "bot_user_id": kwargs["bot_user_id"],
             "user_id": kwargs["user_id"],
             "channel_id": kwargs["channel_id"],
             "thread_ts": kwargs["thread_ts"],
-        },
-        config={
-            "configurable": {
-                "user_id": kwargs["user_id"]
-            }
         },
         input={
             "messages": [

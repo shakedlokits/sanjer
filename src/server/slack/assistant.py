@@ -36,8 +36,14 @@ async def respond_in_assistant_thread(
 ):
     try:
         await set_status("is typing...")
-        await set_title("Some Title")
 
+        logger.info("Received a user message event", extra={
+            "bot_user_id": context.bot_user_id,
+            "user_id": context.user_id,
+            "channel_id": context.channel_id,
+            "thread_ts": context.thread_ts,
+            "text": payload["text"]
+        })
         response = await call_agent(
             bot_user_id=context.bot_user_id,
             user_id=context.user_id,
@@ -45,15 +51,13 @@ async def respond_in_assistant_thread(
             thread_ts=context.thread_ts,
             message=payload["text"],
         )
-
+        
+        logger.info("Response from agent", extra={"response": response["messages"][-1]["content"]})
         await say(response["messages"][-1]["content"])
-
-
+        
     except Exception as e:
         logger.exception(f"Failed to handle a user message event: {e}")
         await say(f":warning: Something went wrong! ({e})")
-
-
 
 
 slack_app = AsyncSlackRequestHandler(AsyncApp(
