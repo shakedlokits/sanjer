@@ -91,16 +91,14 @@ Sanjer is a Slack assistant built on LangGraph. It's a simple React agent that c
     ANTHROPIC_API_KEY=your-anthropic-api-key
     
     # LangGraph configuration
-    LANGGRAPH_DEPLOYMENT_URL=https://your-langgraph-deployment-url
-    LANGGRAPH_CONFIG={}
-    
-    # LangSmith configuration
     LANGSMITH_PROJECT=your-langsmith-project-name
     LANGSMITH_API_KEY=your-langsmith-api-key
+    LANGGRAPH_CONFIG={}
     ```
 
 7. Deploy your application to the LangGraph platform with custom routes.  
     The Slack routes are added directly to the API server deployed on the LangGraph platform, using the custom routes support as documented at https://langchain-ai.github.io/langgraph/how-tos/http/custom_routes/.
+    The langgraph client uses the loopback route to send run requests back to the LangGraph platform.
 
 8. Add your LangGraph platform URL to `Event Subscriptions` in Slack with `/events/slack` appended.
    * E.g., `https://your-langgraph-platform-url/events/slack` as the request URL. 

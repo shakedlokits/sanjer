@@ -6,7 +6,6 @@ from server.models import LangGraphResponse
 from utils.configuration import configuration
 
 langgraph_client = get_client(
-    url=configuration.LANGGRAPH_DEPLOYMENT_URL,
     api_key=configuration.LANGSMITH_API_KEY,
 )
 
