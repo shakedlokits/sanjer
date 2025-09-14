@@ -12,5 +12,6 @@ class Configuration(BaseModel):
     LANGSMITH_PROJECT: str = None
     LANGSMITH_API_KEY: str = None
     LANGGRAPH_CONFIG: str = None
+    MONGO_URI: str
 
 configuration = Configuration(**os.environ)
