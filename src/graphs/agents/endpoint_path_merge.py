@@ -1,7 +1,7 @@
 from langchain_anthropic import ChatAnthropic
 from langgraph.prebuilt import create_react_agent
 
-model = ChatAnthropic(model="claude-3-7-sonnet-20250219")
+model = ChatAnthropic(model="claude-sonnet-4-20250514")
 
 endpoint_path_merge_agent = create_react_agent(
     name="endpoint_path_merge_agent",
