@@ -121,6 +121,16 @@ wheels = [
 ]
 
 [[package]]
+name = "bson"
+version = "0.5.10"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "python-dateutil" },
+    { name = "six" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/4d/53/7c534a38850f2252275d7f949aed2219095e90df1e2d180a9c8ed139e499/bson-0.5.10.tar.gz", hash = "sha256:d6511b2ab051139a9123c184de1a04227262173ad593429d21e443d6462d6590", size = 10363, upload-time = "2020-05-26T11:13:47.979Z" }
+
+[[package]]
 name = "certifi"
 version = "2025.8.3"
 source = { registry = "https://pypi.org/simple" }
@@ -264,6 +274,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/fc/f8/98eea607f65de6527f8a2e8885fc8015d3e6f5775df186e443e0964a11c3/distro-1.9.0.tar.gz", hash = "sha256:2fa77c6fd8940f116ee1d6b94a2f90b13b5ea8d019b98bc8bafdcabcdd9bdbed", size = 60722, upload-time = "2023-12-24T09:54:32.31Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/12/b3/231ffd4ab1fc9d679809f356cebee130ac7daa00d6d6f3206dd4fd137e9e/distro-1.9.0-py3-none-any.whl", hash = "sha256:7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2", size = 20277, upload-time = "2023-12-24T09:54:30.421Z" },
+]
+
+[[package]]
+name = "dnspython"
+version = "2.8.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/8c/8b/57666417c0f90f08bcafa776861060426765fdb422eb10212086fb811d26/dnspython-2.8.0.tar.gz", hash = "sha256:181d3c6996452cb1189c4046c61599b84a5a86e099562ffde77d26984ff26d0f", size = 368251, upload-time = "2025-09-07T18:58:00.022Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ba/5a/18ad964b0086c6e62e2e7500f7edc89e3faa45033c71c1893d34eed2b2de/dnspython-2.8.0-py3-none-any.whl", hash = "sha256:01d9bbc4a2d76bf0db7c1f729812ded6d912bd318d3b1cf81d30c0f845dbf3af", size = 331094, upload-time = "2025-09-07T18:57:58.071Z" },
 ]
 
 [[package]]
@@ -890,6 +909,39 @@ wheels = [
 ]
 
 [[package]]
+name = "pymongo"
+version = "4.15.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dnspython" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/37/a5/e466796ebc3ca04414ace520947bb5af3cef923fc75896fc54051405b68d/pymongo-4.15.0.tar.gz", hash = "sha256:430a6dc088355209e5755f77d85ddea2f1da0bb6123185952a573e7cf25a250a", size = 2469214, upload-time = "2025-09-10T16:46:53.533Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/93/09/54902237689eb8e9ece36b187721b036d9ae5155da820226291e47846eee/pymongo-4.15.0-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:73933ce0e910236878c3d4620a57263f3010f89c1897b1fbbd0b58735aaa05d7", size = 864752, upload-time = "2025-09-10T16:44:58.887Z" },
+    { url = "https://files.pythonhosted.org/packages/04/dc/44cdf3d0ed04ddb7c939a4fa79da9d284a1bb912d1b65d12c8e717c53a6f/pymongo-4.15.0-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:2f178e865855d04cdd65db14990a685312d19e718c39fce5841a389105397d7f", size = 865040, upload-time = "2025-09-10T16:45:01.465Z" },
+    { url = "https://files.pythonhosted.org/packages/52/fa/02b83d3d438aafb4f9fc558b7a878daa862f7e62b36ac44448275ae111aa/pymongo-4.15.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:a9e8618fa198ea1081385dc85d024989f80ca3a6b7dded5b37ff62464fac4b6b", size = 1434096, upload-time = "2025-09-10T16:45:03.242Z" },
+    { url = "https://files.pythonhosted.org/packages/0a/be/b2652dc886dea8b4f807e6e9ba9b6d18034450653e1af926f1a92a2c3356/pymongo-4.15.0-cp311-cp311-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:672367016424949ac60215d42970d3c6e9b71c580d33568f9afca1a93d7ce11f", size = 1485053, upload-time = "2025-09-10T16:45:05.132Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/5a/388477bd907198b949b9d308ecd23dfe9981a63ebff2622602b89004f4f6/pymongo-4.15.0-cp311-cp311-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:6a6ecc13da312e727a3e96e478496629ff4c58a7d7695a700bb27c048457b66a", size = 1459500, upload-time = "2025-09-10T16:45:06.725Z" },
+    { url = "https://files.pythonhosted.org/packages/53/b6/9dc4565e9f9eb9edd144663df207296e43019078a782838b288f2e1ac13f/pymongo-4.15.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:81d9e193fe1fe7fa5fbcad9f6b661139ff51fc04a6eaaf5de8a9ad875cdb0e5e", size = 1438622, upload-time = "2025-09-10T16:45:08.403Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/47/06084464096ee1ae9f8c28c716d9f8ff2e13c4a62bb52e76a447ea060dd7/pymongo-4.15.0-cp311-cp311-manylinux_2_5_i686.manylinux1_i686.manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:0fb65c581df0996d90698a1c25bb75fb0ede8b1437da76b358bbd08ee1853776", size = 1407271, upload-time = "2025-09-10T16:45:10.494Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/eb/7492271003ac637faa30b1f643f58bd966604eebd4f6635a58fcfbe5d83a/pymongo-4.15.0-cp311-cp311-win32.whl", hash = "sha256:f9a2d4c01d80fd3186c91fb91d4c9dcd3e7b7e09e093fb958c1b723ccdbf7165", size = 843654, upload-time = "2025-09-10T16:45:13.758Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/83/ef8ad16e3bbd506cde04bc71e77483bb351918f7d528a0c4cbcc208e9d6a/pymongo-4.15.0-cp311-cp311-win_amd64.whl", hash = "sha256:e37e8b77187aca6b0e3a7bdf8260635d1adc7f6fa3cd2c41a99d3af3e640cda5", size = 858281, upload-time = "2025-09-10T16:45:17.446Z" },
+    { url = "https://files.pythonhosted.org/packages/0a/5d/27699b48763b83ab94519606bbe864a4d1672e1245decb5605e484f8c0c0/pymongo-4.15.0-cp311-cp311-win_arm64.whl", hash = "sha256:c83f4b65394e5f752c1fd976e5880801e7749efe34f14a18204ad2ccf095ba19", size = 847616, upload-time = "2025-09-10T16:45:19.558Z" },
+]
+
+[[package]]
+name = "python-dateutil"
+version = "2.9.0.post0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "six" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/66/c0/0c8b6ad9f17a802ee498c46e004a0eb49bc148f2fd230864601a86dcf6db/python-dateutil-2.9.0.post0.tar.gz", hash = "sha256:37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3", size = 342432, upload-time = "2024-03-01T18:36:20.211Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl", hash = "sha256:a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427", size = 229892, upload-time = "2024-03-01T18:36:18.57Z" },
+]
+
+[[package]]
 name = "python-dotenv"
 version = "1.1.1"
 source = { registry = "https://pypi.org/simple" }
@@ -996,6 +1048,7 @@ version = "0.0.1"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
+    { name = "bson" },
     { name = "debugpy" },
     { name = "dotenv" },
     { name = "fastapi" },
@@ -1008,6 +1061,7 @@ dependencies = [
     { name = "langgraph-sdk" },
     { name = "langgraph-supervisor" },
     { name = "langmem" },
+    { name = "pymongo" },
     { name = "python-dotenv" },
     { name = "slack-bolt" },
     { name = "uvicorn" },
@@ -1023,6 +1077,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiohttp", specifier = ">=3.11.13" },
+    { name = "bson", specifier = ">=0.5.10" },
     { name = "debugpy", specifier = ">=1.8.16" },
     { name = "dotenv", specifier = ">=0.9.9" },
     { name = "fastapi", specifier = ">=0.115.6" },
@@ -1035,6 +1090,7 @@ requires-dist = [
     { name = "langgraph-sdk", specifier = ">=0.1.48" },
     { name = "langgraph-supervisor", specifier = ">=0.0.29" },
     { name = "langmem", specifier = ">=0.0.15" },
+    { name = "pymongo", specifier = ">=4.15.0" },
     { name = "python-dotenv", specifier = ">=1.0.1" },
     { name = "slack-bolt", specifier = ">=1.22.0" },
     { name = "uvicorn", specifier = ">=0.34.0" },
@@ -1045,6 +1101,15 @@ dev = [
     { name = "langgraph-api", specifier = ">=0.0.28" },
     { name = "langgraph-cli", specifier = ">=0.1.75" },
     { name = "ruff", specifier = ">=0.8.4" },
+]
+
+[[package]]
+name = "six"
+version = "1.17.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz", hash = "sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81", size = 34031, upload-time = "2024-12-04T17:35:28.174Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl", hash = "sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274", size = 11050, upload-time = "2024-12-04T17:35:26.475Z" },
 ]
 
 [[package]]
