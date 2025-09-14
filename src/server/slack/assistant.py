@@ -17,7 +17,7 @@ async def start_assistant_thread(
         logger: logging.Logger,
 ):
     try:
-        await say("Hi there! How can I help you?")
+        await say("Hi there! How can I help you today? :robot_face: \nI'm a work in progress, to add new features, please add them to my GitHub repository: https://github.com/Secful/sanjer")
     except Exception as e:
         logger.exception(f"Failed to handle an assistant_thread_started event: {e}", e)
         await say(f":warning: Something went wrong! ({e})")
