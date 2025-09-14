@@ -2,7 +2,30 @@
 
 Sanjer is a Slack assistant built on LangGraph. It's a simple React agent that can be that can be interacted with via Slack and simply expanded to include more features.
 
-## Get Started
+> NOTE: This is a work in progress. If you have any questions or suggestions, please open an issue or a PR.
+> For any other questions, please reach out to Shaked Lokits.
+
+## Getting Started
+
+1. Install `uv` (optional) and dependencies.
+    ```shell
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+    uv sync --dev
+    ```
+
+2. Source the local virtual environment.
+    ```shell
+    source .venv/bin/activate
+    ```
+   
+3. Run the application.
+    ```shell
+    uv run langgraph dev
+    ```
+
+It will open the langgraph studio in the browser so you can test your development.
+
+## Deployment
 
 1. Install `uv` (optional) and dependencies.
     ```shell
