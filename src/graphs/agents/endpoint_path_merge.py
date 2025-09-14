@@ -1,8 +1,8 @@
 from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import SystemMessage
 from langgraph.prebuilt import create_react_agent
-from bson import ObjectId
 from pymongo import MongoClient
+from pymongo.collection import ObjectId
 from langchain_core.tools import tool
 from utils.configuration import configuration
 
