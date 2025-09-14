@@ -1,7 +1,7 @@
 import uuid
 from langgraph_sdk import get_client
 from pydantic import validate_call
-from typing import Unpack, TypedDict
+from typing_extensions import Unpack, TypedDict
 from server.models import LangGraphResponse
 from utils.configuration import configuration
 
