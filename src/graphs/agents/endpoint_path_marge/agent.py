@@ -1,10 +1,10 @@
 from langchain_anthropic import ChatAnthropic
-from langchain_core.messages import SystemMessage
 from langgraph.prebuilt import create_react_agent
 from pymongo import MongoClient
 from pymongo.collection import ObjectId
 from langchain_core.tools import tool
 from utils.configuration import configuration
+from pathlib import Path
 
 client = MongoClient(configuration.MONGO_URI)
 db = client['apis']
@@ -30,7 +30,6 @@ def get_endpoints_data(company_id: str, api_id: str) -> str:
         {
             "$project": {
                 "_id" : 0,
-                "companyId" : 1,
                 "method" : 1,
                 "host" : 1,
                 "path" : 1
@@ -38,24 +37,20 @@ def get_endpoints_data(company_id: str, api_id: str) -> str:
         }
     ])
 
-    lines = ["companyId,method,host,path"]
+    lines = ["method,host,path"]
     for item in data:
-        lines.append(f"{item['companyId']},{item['method']},{item['host']},{item['path']}")
+        lines.append(f"{item['method']},{item['host']},{item['path']}")
 
     csv_output = "\n".join(lines)
     return csv_output
 
 model = ChatAnthropic(model="claude-sonnet-4-20250514")
 
-from pathlib import Path
-
 prompt_file = Path(__file__).parent / 'prompt.txt'
 with open(prompt_file, 'r', encoding='utf-8') as f:
     prompt = f.read().strip()
 
-
-
-endpoint_path_merge_agent = create_react_agent(
+agent = create_react_agent(
     name="endpoint_path_merge_agent",
     model=model,
     prompt=prompt,

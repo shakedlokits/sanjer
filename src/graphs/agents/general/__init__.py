@@ -1,1 +1,1 @@
-from .general import general_agent
+from .agent import agent as general_agent

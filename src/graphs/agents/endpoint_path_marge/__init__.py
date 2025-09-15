@@ -1,0 +1,1 @@
+from .agent import agent as endpoint_path_merge_agent

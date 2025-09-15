@@ -2,7 +2,7 @@ from langgraph_supervisor import create_supervisor, create_forward_message_tool
 from langchain_anthropic import ChatAnthropic
 from graphs.agents import endpoint_path_merge_agent, malicious_endpoint_finder_agent, general_agent
 
-model = ChatAnthropic(model="claude-sonnet-4-20250514")
+model = ChatAnthropic(model="claude-3-7-sonnet-20250219")
 
 agent = create_supervisor(
     model=model,
