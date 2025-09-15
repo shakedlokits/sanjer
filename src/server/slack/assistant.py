@@ -6,6 +6,7 @@ from slack_bolt.async_app import AsyncApp, AsyncAssistant, AsyncSay, AsyncGetThr
 
 from server.clients.agent import call_agent
 from utils.configuration import configuration
+from utils.string_normalizer import to_slack_text
 
 assistant = AsyncAssistant()
 
@@ -51,9 +52,12 @@ async def respond_in_assistant_thread(
             thread_ts=context.thread_ts,
             message=payload["text"],
         )
-        
-        logger.info("Response from agent", extra={"response": response["messages"][-1]["content"]})
-        await say(response["messages"][-1]["content"])
+
+        reply = response["messages"][-1]["content"]
+        parsed_reply = to_slack_text(reply)
+        logger.info("Reply from agent", extra={"reply": reply, "parsed_reply": parsed_reply})
+
+        await say(parsed_reply)
         
     except Exception as e:
         logger.exception(f"Failed to handle a user message event: {e}")
