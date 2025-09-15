@@ -97,13 +97,15 @@ def clean_markdown_to_slack(text: str) -> str:
         # Convert markdown links [label](url) -> <url|label>
         chunk = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"<\2|\1>", chunk)
 
-        # **bold** or __bold__ -> *bold*
-        chunk = re.sub(r"\*\*([^*]+)\*\*", r"*\1*", chunk)
-        chunk = re.sub(r"__([^_]+)__", r"*\1*", chunk)
+        # **bold** -> *bold* (use placeholder to avoid italic regex interference)
+        chunk = re.sub(r"\*\*([^*]+)\*\*", r"§BOLD§\1§/BOLD§", chunk)
+        chunk = re.sub(r"__([^_]+)__", r"§BOLD§\1§/BOLD§", chunk)
 
-        # *italic* (but not list bullets) -> _italic_
-        # Require spaces (or start/end) around the asterisks to reduce false positives.
-        chunk = re.sub(r"(?<!\*)\*(\S[^*]*?)\*(?!\*)", r"_\1_", chunk)
+        # *italic* -> _italic_
+        chunk = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"_\1_", chunk)
+
+        # Restore bold placeholders
+        chunk = chunk.replace("§BOLD§", "*").replace("§/BOLD§", "*")
 
         # ~~strike~~ -> ~strike~
         chunk = re.sub(r"~~([^~]+)~~", r"~\1~", chunk)

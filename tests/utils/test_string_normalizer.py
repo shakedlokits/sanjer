@@ -75,15 +75,15 @@ class TestCleanMarkdownToSlack:
         assert clean_markdown_to_slack("Visit [our site](https://test.com) today") == "Visit <https://test.com|our site> today"
     
     def test_bold_formatting(self):
-        # The regex patterns appear to be applying italic conversion to **bold**
-        assert clean_markdown_to_slack("**bold text**") == "_bold text_"
-        assert clean_markdown_to_slack("__bold text__") == "_bold text_"  # All bold patterns become _
-        assert clean_markdown_to_slack("This is **really** important") == "This is _really_ important"
+        # After fixing the regex order, bold should now work correctly
+        assert clean_markdown_to_slack("**bold text**") == "*bold text*"
+        assert clean_markdown_to_slack("__bold text__") == "*bold text*"
+        assert clean_markdown_to_slack("This is **really** important") == "This is *really* important"
     
     def test_italic_formatting(self):
         assert clean_markdown_to_slack("*italic text*") == "_italic text_"
-        # Both ** and * get converted to _ based on the regex order
-        assert clean_markdown_to_slack("**bold** and *italic*") == "_bold_ and _italic_"
+        # Now bold and italic should work correctly
+        assert clean_markdown_to_slack("**bold** and *italic*") == "*bold* and _italic_"
     
     def test_strikethrough(self):
         assert clean_markdown_to_slack("~~strikethrough~~") == "~strikethrough~"
@@ -102,7 +102,7 @@ class TestCleanMarkdownToSlack:
         text = "# Title\n\n**Bold** and *italic* text with [link](https://example.com)\n\n```\ncode block\n```\n\n- List item\n- ~~Strikethrough~~ item"
         result = clean_markdown_to_slack(text)
         
-        assert "_Bold_" in result  # **Bold** becomes _Bold_
+        assert "*Bold*" in result  # **Bold** now correctly becomes *Bold*
         assert "_italic_" in result
         assert "<https://example.com|link>" in result  # No HTML escaping on links
         assert "```\ncode block\n```" in result
@@ -114,7 +114,7 @@ class TestToSlackText:
     """Test the main public function."""
     
     def test_string_input(self):
-        assert to_slack_text("hello **world**") == "hello _world_"  # **text** becomes _text_
+        assert to_slack_text("hello **world**") == "hello *world*"  # **text** now correctly becomes *text*
         assert to_slack_text("") == "(no content)"
         assert to_slack_text("   ") == "(no content)"
     
@@ -159,14 +159,14 @@ class TestToSlackText:
     def test_markdown_conversion_integration(self):
         text = "**Important**: Check [our docs](https://example.com) for *details*"
         result = to_slack_text(text)
-        expected = "_Important_: Check <https://example.com|our docs> for _details_"
+        expected = "*Important*: Check <https://example.com|our docs> for _details_"
         assert result == expected
     
     def test_complex_object_with_formatting(self):
         obj = {"message": "**Hello**", "items": ["*first*", "*second*"]}
         result = to_slack_text(obj)
         # Gets converted via str() and then markdown is processed
-        assert "_Hello_" in result   # **Hello** becomes _Hello_
+        assert "*Hello*" in result   # **Hello** now correctly becomes *Hello*
         assert "_first_" in result   # *first* becomes _first_
         assert "_second_" in result  # *second* becomes _second_
 
