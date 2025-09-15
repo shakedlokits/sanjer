@@ -5,7 +5,6 @@ from pymongo import MongoClient
 from pymongo.collection import ObjectId
 from langchain_core.tools import tool
 from utils.configuration import configuration
-from utils.prompt_manager import PromptManager
 
 client = MongoClient(configuration.MONGO_URI)
 db = client['apis']
@@ -48,8 +47,13 @@ def get_endpoints_data(company_id: str, api_id: str) -> str:
 
 model = ChatAnthropic(model="claude-sonnet-4-20250514")
 
-prompt_manager = PromptManager()
-prompt = SystemMessage(prompt_manager.get_prompt("endpoint_path_merge_agent"))
+from pathlib import Path
+
+prompt_file = Path(__file__).parent / 'prompt.txt'
+with open(prompt_file, 'r', encoding='utf-8') as f:
+    prompt = f.read().strip()
+
+
 
 endpoint_path_merge_agent = create_react_agent(
     name="endpoint_path_merge_agent",
