@@ -1,2 +1,3 @@
 from .endpoint_path_merge import endpoint_path_merge_agent
+from .malicious_endpoint_finder import malicious_endpoint_finder_agent
 from .general import general_agent
