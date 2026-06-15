@@ -3,7 +3,7 @@
 Sanjer is a Slack assistant built on LangGraph. It's a simple React agent that can be that can be interacted with via Slack and simply expanded to include more features.
 
 > NOTE: This is a work in progress. If you have any questions or suggestions, please open an issue or a PR.
-> For any other questions, please reach out to Shaked Lokits.
+> For any other questions, please reach out.
 
 ## Getting Started
 
