@@ -1,12 +1,12 @@
 from langgraph_supervisor import create_supervisor, create_forward_message_tool
 from langchain_anthropic import ChatAnthropic
-from graphs.agents import endpoint_path_merge_agent, malicious_endpoint_finder_agent, general_agent
+from graphs.agents import general_agent
 
-model = ChatAnthropic(model="claude-3-7-sonnet-20250219")
+model = ChatAnthropic(model_name="claude-sonnet-4-20250514")
 
 agent = create_supervisor(
     model=model,
-    agents=[endpoint_path_merge_agent, malicious_endpoint_finder_agent, general_agent],
+    agents=[general_agent],  # You can add more agents here as you create them
     tools=[create_forward_message_tool()],
     prompt=(
         "Delegate to the correct agent. When the agent has the final answer, "
@@ -15,3 +15,4 @@ agent = create_supervisor(
     ),
     output_mode="last_message",
 ).compile()
+
